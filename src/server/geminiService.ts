@@ -112,12 +112,12 @@ export function getConfiguredModelId(): string {
 }
 
 export function isGeminiKeyConfigured(): boolean {
-  const key = process.env.GEMINI_API_KEY?.trim();
+  const key = (process.env.GEMINI_API_KEY?.trim() || process.env.gemini?.trim());
   return Boolean(key && key !== 'MY_GEMINI_API_KEY' && key.length > 10);
 }
 
 function getGeminiClient(): GoogleGenAI {
-  const apiKey = process.env.GEMINI_API_KEY?.trim();
+  const apiKey = (process.env.GEMINI_API_KEY?.trim() || process.env.gemini?.trim());
   if (!apiKey || apiKey === 'MY_GEMINI_API_KEY') {
     throw new Error('GEMINI_API_KEY não configurada no servidor.');
   }
