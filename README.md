@@ -99,7 +99,7 @@ Configure as variáveis apenas no servidor (nunca no frontend e nunca inclua `.e
 
 ## Publicação no Vercel
 
-O frontend é compilado em `dist/`; `api/index.ts` exporta a aplicação Express de `app.ts`. O servidor local permanece em `server.ts`. `vercel.json` direciona `/api/*` ao backend e inclui os documentos fictícios no pacote da função.
+O frontend é compilado em `dist/`; `scripts/build-vercel.mjs` prepara a interface e o backend Express pelo Build Output API do Vercel, incluindo os documentos fictícios na função Node.js 22. O servidor local permanece em `server.ts`.
 
 Use Node 22.x no Vercel e configure `GEMINI_API_KEY` em Settings → Environment Variables (Production e Preview). Opcionalmente configure `GEMINI_MODEL`. Após alterar as variáveis, faça um novo deploy. A chave não deve ser colocada no código, no navegador ou em variáveis com prefixo `VITE_`.
 
